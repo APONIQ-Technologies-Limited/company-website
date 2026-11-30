@@ -35,6 +35,7 @@ const projects: Project[] = [
     tags: ["Next.js", "Tailwind CSS", "REST API"],
     gradient: "from-[#0b2c54] to-[#1e40af]",
     image: "/projects/abc-bank.jpg",
+    link: "https://bank-website-demo.vercel.app/",
   },
   {
     title: "Tuition Media",
@@ -130,6 +131,7 @@ export default function Projects() {
                       src={project.image}
                       alt={project.title}
                       fill
+                      sizes="(min-width: 768px) 608px, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-6 flex flex-col justify-between text-white">

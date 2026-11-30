@@ -39,6 +39,7 @@ export default function Navbar() {
               src="/logo.jpg"
               alt="APONIQ Technologies Logo"
               fill
+              sizes="44px"
               className="object-contain p-0.5"
               priority
             />

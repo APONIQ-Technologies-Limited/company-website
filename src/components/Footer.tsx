@@ -10,6 +10,7 @@ export default function Footer() {
               src="/logo.jpg"
               alt="APONIQ Technologies Logo"
               fill
+              sizes="40px"
               className="object-contain p-0.5"
             />
           </div>

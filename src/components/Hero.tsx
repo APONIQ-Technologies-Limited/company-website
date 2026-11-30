@@ -115,6 +115,7 @@ export default function Hero() {
                     src="/logo.jpg"
                     alt="APONIQ Technologies Limited"
                     fill
+                    sizes="(min-width: 640px) 224px, 192px"
                     className="object-contain p-3"
                     priority
                   />

@@ -4,11 +4,38 @@ import { useState, FormEvent } from "react";
 import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus("sending");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append(
+      "access_key",
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? ""
+    );
+    data.append("subject", "New Inquiry — APONIQ Technologies Website");
+    data.append("from_name", "APONIQ Website Contact Form");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data,
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -55,7 +82,7 @@ export default function Contact() {
 
             {/* Right Form */}
             <div className="lg:col-span-7 p-8 sm:p-12 bg-white text-[#0b192c]">
-              {submitted ? (
+              {status === "sent" ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">
                     <CheckCircle2 className="w-8 h-8" />
@@ -69,7 +96,7 @@ export default function Contact() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => setStatus("idle")}
                     className="mt-6 rounded-full bg-[#0b2c54] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0e8594] transition-colors"
                   >
                     Send Another Message
@@ -77,6 +104,13 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -87,6 +121,7 @@ export default function Contact() {
                       </label>
                       <input
                         id="name"
+                        name="name"
                         type="text"
                         required
                         placeholder="John Doe"
@@ -102,6 +137,7 @@ export default function Contact() {
                       </label>
                       <input
                         id="email"
+                        name="email"
                         type="email"
                         required
                         placeholder="you@company.com"
@@ -119,6 +155,7 @@ export default function Contact() {
                     </label>
                     <select
                       id="service"
+                      name="service"
                       className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white outline-none transition-colors focus:border-[#0e8594] focus:ring-2 focus:ring-[#0e8594]/15"
                     >
                       <option>Custom Web Application</option>
@@ -138,6 +175,7 @@ export default function Contact() {
                     </label>
                     <textarea
                       id="message"
+                      name="message"
                       rows={4}
                       required
                       placeholder="Tell us about your idea, timeline, and goals..."
@@ -147,11 +185,19 @@ export default function Contact() {
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0b2c54] px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0b2c54]/20 transition-all hover:bg-[#0e8594] active:scale-95"
+                    disabled={status === "sending"}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0b2c54] px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0b2c54]/20 transition-all hover:bg-[#0e8594] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    {status === "sending" ? "Sending..." : "Send Message"}
                     <Send className="w-4 h-4" />
                   </button>
+
+                  {status === "error" && (
+                    <p className="text-sm text-red-600">
+                      Something went wrong. Please try again or email us
+                      directly at aponiq.official@gmail.com
+                    </p>
+                  )}
                 </form>
               )}
             </div>
