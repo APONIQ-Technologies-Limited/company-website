@@ -1,42 +1,66 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 type Category = "All" | "Web" | "AI" | "Mobile";
 
-const projects = [
+interface Project {
+  title: string;
+  category: Exclude<Category, "All">;
+  description: string;
+  tags: string[];
+  gradient: string;
+  image?: string;
+  link?: string;
+}
+
+const projects: Project[] = [
   {
-    title: "FinPulse Analytics SaaS",
-    category: "Web" as const,
+    title: "ব্যবসা ঘর (Byabsha Ghor)",
+    category: "Web",
     description:
-      "Real-time financial dashboard and automated reporting platform for enterprise teams.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL"],
+      "POS, Khata, Inventory & Online Store — all-in-one business management platform tailored for local merchants and SMEs.",
+    tags: ["POS", "Khata", "Inventory", "Online Store"],
     gradient: "from-[#0b2c54] to-[#0e8594]",
+    image: "/projects/byabsha-ghor.jpg",
+    link: "https://shihab17.github.io/byabshaghor-marketing/feature-scope-guide.html",
   },
   {
-    title: "AponIQ Support Copilot",
-    category: "AI" as const,
+    title: "ABC Bank Website",
+    category: "Web",
     description:
-      "AI-powered customer support assistant reducing ticket resolution time by 65%.",
-    tags: ["Python", "LLMs", "RAG"],
+      "Secure, responsive corporate banking portal with online service requests, branch locator, and loan calculators.",
+    tags: ["Next.js", "Tailwind CSS", "REST API"],
+    gradient: "from-[#0b2c54] to-[#1e40af]",
+    image: "/projects/abc-bank.jpg",
+  },
+  {
+    title: "Tuition Media",
+    category: "Mobile" as const,
+    description:
+      "Smart tutor-student matching platform with profile verification, scheduling, and instant notifications.",
+    tags: ["React Native", "Node.js", "MongoDB"],
     gradient: "from-[#0e8594] to-[#14b8a6]",
   },
   {
-    title: "MediCare Connect App",
-    category: "Mobile" as const,
-    description:
-      "Cross-platform telemedicine & appointment booking app with encrypted video calls.",
-    tags: ["React Native", "Node.js", "WebRTC"],
-    gradient: "from-[#0b2c54] to-[#1e40af]",
-  },
-  {
-    title: "ShopFlow E-Commerce Engine",
+    title: "Travel Agency",
     category: "Web" as const,
     description:
-      "High-conversion headless storefront with instant search and multi-currency checkout.",
-    tags: ["Next.js", "Tailwind", "Stripe"],
+      "Interactive tour & flight booking platform featuring custom packages, itinerary builder, and online payments.",
+    tags: ["Next.js", "TypeScript", "Stripe"],
     gradient: "from-[#d97706] to-[#f5a623]",
+  },
+  {
+    title: "KIDO DHAKA IE",
+    category: "Web",
+    description:
+      "Video sharing & learning portal with seamless video uploads, viewing, and mobile app access.",
+    tags: ["Next.js", "Tailwind CSS", "Video App"],
+    gradient: "from-[#0e8594] to-[#0b2c54]",
+    image: "/projects/kido-dhaka-ie.jpg",
+    link: "https://app.kidodhakaie.xyz/",
   },
 ];
 
@@ -84,42 +108,76 @@ export default function Projects() {
 
         {/* Projects Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filtered.map((project) => (
-            <div
-              key={project.title}
-              className="group rounded-3xl border border-slate-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0b2c54]/10"
-            >
-              <div
-                className={`h-44 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between text-white`}
-              >
-                <span className="self-start rounded-full bg-white/20 backdrop-blur-xs px-3 py-1 text-xs font-semibold">
-                  {project.category}
-                </span>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="w-5 h-5" />
-                  </span>
-                </div>
-              </div>
+          {filtered.map((project) => {
+            const CardWrapper = project.link ? "a" : "div";
+            const linkProps = project.link
+              ? {
+                  href: project.link,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                }
+              : {};
 
-              <div className="p-6">
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0b2c54]"
-                    >
-                      {tag}
+            return (
+              <CardWrapper
+                key={project.title}
+                {...linkProps}
+                className="group block rounded-3xl border border-slate-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0b2c54]/10"
+              >
+                {project.image ? (
+                  <div className="relative h-52 w-full overflow-hidden bg-slate-100">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-6 flex flex-col justify-between text-white">
+                      <span className="self-start rounded-full bg-white/20 backdrop-blur-xs px-3 py-1 text-xs font-semibold">
+                        {project.category}
+                      </span>
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-2xl font-bold">{project.title}</h3>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="w-5 h-5" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className={`h-52 bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between text-white`}
+                  >
+                    <span className="self-start rounded-full bg-white/20 backdrop-blur-xs px-3 py-1 text-xs font-semibold">
+                      {project.category}
                     </span>
-                  ))}
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-2xl font-bold">{project.title}</h3>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="w-5 h-5" />
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="p-6">
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {project.description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0b2c54]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </CardWrapper>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -36,13 +36,13 @@ export default function Contact() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                     <Mail className="w-5 h-5 text-[#f5a623]" />
                   </div>
-                  <span>contact@aponiq-technologies.com</span>
+                  <span>aponiq.official@gmail.com</span>
                 </div>
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                     <Phone className="w-5 h-5 text-[#f5a623]" />
                   </div>
-                  <span>+880 1XXX-XXXXXX</span>
+                  <span>+880 1533-908624</span>
                 </div>
                 <div className="flex items-center gap-3.5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
